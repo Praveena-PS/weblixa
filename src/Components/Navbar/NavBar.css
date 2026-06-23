@@ -1,0 +1,129 @@
+.nav-bar {
+  margin: 0;
+  height: 70px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 0px;
+  z-index: 1050; 
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s ease;
+  border: none !important;
+}
+
+.nav-bar.scrolled {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  padding-top: 70px;
+}
+
+section {
+  scroll-margin-top: 90px; 
+}
+
+.nav-logo-img {
+  height: 55px;
+  width: auto;
+  margin-right: 20px;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.nav-logo-img:hover {
+  transform: scale(1.05);
+}
+
+@keyframes butterfly-flap {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(45deg);
+  }
+}
+
+.nav-links {
+  gap: 20px;
+}
+
+.navbar .nav-link-class {
+  text-decoration: none;
+  color: #8c48a2 !important;
+  transition: color 0.3s ease; 
+  font-weight: 700;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.navbar .nav-link-class.active-nav {
+  color: #1c79bf !important;
+}
+
+.nav-link-class::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: #1c79bf;
+  transition: 0.3s;
+}
+
+.nav-link-class:hover::after,
+.nav-link-class.active-nav::after {
+  width: 100%;
+}
+
+@media (max-width: 991px) {
+  .nav-bar {
+    padding: 0 15px;
+    height: 70px;
+  }
+
+  .nav-logo-img {
+    height: 50px;
+  }
+
+  .navbar-collapse {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: #ffffff; /* Use white for better contrast on mobile */
+    padding: 20px 0;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .nav-links {
+    gap: 0;
+    flex-direction: column;
+  }
+
+  .navbar .nav-link-class {
+    color: #0f172a !important; /* Dark text for light background */
+    padding: 15px 25px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    width: 100%;
+    text-align: left;
+  }
+  
+  .navbar .nav-link-class:last-child {
+    border-bottom: none;
+  }
+
+  .navbar .nav-link-class.active-nav {
+    background: rgba(28, 121, 191, 0.05);
+  }
+  .nav-link-class::after {
+    display: none;
+  }
+}
+
+

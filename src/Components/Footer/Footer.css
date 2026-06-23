@@ -1,0 +1,153 @@
+.footer-slim-detailed {
+  padding: 30px 0 15px;
+  background: #000000;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-family: 'Outfit', sans-serif;
+}
+
+.footer-slim-detailed .container {
+  max-width: 1100px;
+}
+
+.footer-main-content {
+  padding-bottom: 25px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Brand Section */
+.footer-brand-slim {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer-logo-slim {
+  height: 48px;
+  width: auto;
+  align-self: flex-start;
+}
+
+.footer-tagline-slim {
+  color: #888;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  max-width: 300px;
+}
+
+/* Navigation Columns */
+.footer-nav-col h6 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.footer-nav-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-nav-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-nav-col ul li a {
+  color: #888;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.footer-nav-col ul li a:hover {
+  color: #ffffff;
+  padding-left: 5px;
+}
+
+/* Contact Info */
+.contact-info-slim {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.contact-info-slim.highlight {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Social Links */
+.social-links-slim {
+  display: flex;
+  gap: 15px;
+}
+
+.social-links-slim a {
+  color: #888;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+.social-links-slim a:hover {
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+
+/* Bottom Bar */
+.footer-bottom-slim {
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.copyright-slim {
+  color: #555;
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.legal-links-slim {
+  display: flex;
+  gap: 20px;
+}
+
+.legal-links-slim a {
+  color: #555;
+  text-decoration: none;
+  font-size: 0.8rem;
+  transition: color 0.3s ease;
+}
+
+.legal-links-slim a:hover {
+  color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .footer-slim-detailed {
+    text-align: center;
+    padding: 40px 0 30px;
+  }
+
+  .footer-logo-slim {
+    align-self: center;
+  }
+
+  .footer-tagline-slim {
+    margin: 0 auto;
+  }
+
+  .social-links-slim {
+    justify-content: center;
+  }
+
+  .footer-bottom-slim {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+.why-choose-fresh {
+  padding: 120px 0;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Background Decorations */
+.choose-bg-blobs .blob {
+  position: absolute;
+  filter: blur(100px);
+  z-index: 0;
+  opacity: 0.1;
+}
+
+.blob-left {
+  width: 500px;
+  height: 500px;
+  background: #1c79bf;
+  top: -100px;
+  left: -200px;
+}
+
+.blob-right {
+  width: 400px;
+  height: 400px;
+  background: #8c48a2;
+  bottom: -100px;
+  right: -100px;
+}
+
+.choose-header {
+  max-width: 800px;
+  margin: 0 auto 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.choose-badge {
+  display: inline-block;
+  padding: 8px 18px;
+  background: rgba(140, 72, 162, 0.08);
+  color: #8c48a2;
+  font-weight: 700;
+  font-size: 0.8rem;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  margin-bottom: 24px;
+}
+
+.choose-title {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 24px;
+}
+
+.choose-title span {
+  background: linear-gradient(135deg, #1c79bf 0%, #8c48a2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.choose-subtitle {
+  font-size: 1.15rem;
+  color: #64748b;
+  line-height: 1.7;
+}
+
+/* Grid & Cards */
+.choose-grid {
+  position: relative;
+  z-index: 2;
+}
+
+.choose-card {
+  height: 100%;
+  perspective: 1000px;
+}
+
+.card-inner {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  padding: 45px 35px;
+  border-radius: 30px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+}
+
+.choose-card:hover .card-inner {
+  transform: translateY(-12px);
+  border-color: var(--accent);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.05);
+}
+
+.icon-badge {
+  width: 65px;
+  height: 65px;
+  background: #f8fafc;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  transition: all 0.5s ease;
+}
+
+.choose-card:hover .icon-badge {
+  background: var(--accent);
+  color: #ffffff;
+  transform: rotateY(180deg);
+}
+
+.card-content h4 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 15px;
+  transition: color 0.3s ease;
+}
+
+.choose-card:hover .card-content h4 {
+  color: var(--accent);
+}
+
+.card-content p {
+  font-family: 'Inter', sans-serif;
+  color: #64748b;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.card-decoration {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #f1f5f9;
+  line-height: 1;
+  transition: all 0.4s ease;
+  z-index: -1;
+}
+
+.choose-card:hover .card-decoration {
+  color: var(--accent);
+  opacity: 0.1;
+  transform: scale(1.1);
+}
+
+/* Add a subtle line at bottom of card */
+.card-inner::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s ease;
+}
+
+.choose-card:hover .card-inner::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (max-width: 991px) {
+  .why-choose-fresh {
+    padding: 80px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .choose-header {
+    margin-bottom: 50px;
+    padding: 0 20px;
+  }
+
+  .choose-title {
+    font-size: 32px;
+  }
+
+  .card-inner {
+    padding: 30px 20px;
+  }
+
+  .icon-badge {
+    width: 55px;
+    height: 55px;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .card-content h4 {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .why-choose-fresh {
+    padding: 60px 0;
+  }
+
+  .choose-title {
+    font-size: 26px;
+  }
+
+  .choose-subtitle {
+    font-size: 1rem;
+  }
+}

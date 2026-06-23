@@ -1,0 +1,83 @@
+.contact-sidebar {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-sidebar.closed {
+  transform: translate(calc(100% - 50px), -50%); /* Only keep the toggle button visible */
+}
+
+.contact-sidebar.closed .sidebar-segment:not(.toggle-btn) {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sidebar-segment {
+  width: 50px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.toggle-btn {
+  background-color: #000000;
+  border-top-left-radius: 20px;
+}
+
+.toggle-btn svg {
+  transition: transform 0.4s ease;
+}
+
+.closed .toggle-btn svg {
+  transform: rotate(180deg);
+}
+
+.whatsapp-btn {
+  background-color: #26d367;
+}
+
+.phone-btn {
+  background-color: #ffb800;
+  border-bottom-left-radius: 20px;
+}
+
+.sidebar-segment:hover {
+  width: 60px;
+  padding-right: 10px;
+}
+
+.toggle-btn:hover {
+    background-color: #333;
+}
+
+.whatsapp-btn:hover {
+    background-color: #1ebe57;
+}
+
+.phone-btn:hover {
+    background-color: #e5a700;
+}
+
+@media (max-width: 768px) {
+  .sidebar-segment {
+    width: 45px;
+    height: 55px;
+    font-size: 20px;
+  }
+  
+  .sidebar-segment:hover {
+    width: 50px;
+  }
+}

@@ -1,0 +1,302 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+.banner-image {
+  position: relative;
+  background: #fbfcfe;
+  height: 100vh;
+  min-height: 800px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 0 8%;
+  gap: 40px;
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Decorative Background */
+.banner-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 0;
+  opacity: 0.4;
+  animation: blobFloat 15s infinite alternate;
+}
+
+
+
+.blob-1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #1c79bf 0%, transparent 70%);
+  top: -100px;
+  right: -100px;
+}
+
+.blob-2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #8c48a2 0%, transparent 70%);
+  bottom: -100px;
+  left: -100px;
+  animation-delay: -5s;
+}
+
+.banner-mesh {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 2px 2px, rgba(0,0,0,0.03) 1px, transparent 0);
+  background-size: 40px 40px;
+  z-index: 0;
+}
+
+/* Text Content */
+.banner-data {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  max-width: 680px;
+}
+
+.banner-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  background: rgba(140, 72, 162, 0.1);
+  color: #8c48a2;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 50px;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  animation: fadeInDown 0.8s ease backwards;
+}
+
+.banner-data h1 {
+  font-size: clamp(40px, 5vw, 68px);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  letter-spacing: -2px;
+  animation: fadeInRight 1s ease 0.2s backwards;
+}
+
+.banner-data h1 span {
+  background: linear-gradient(135deg, #1c79bf 0%, #8c48a2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.banner-data p {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: #64748b;
+  margin-bottom: 40px;
+  animation: fadeInRight 1s ease 0.4s backwards;
+}
+
+.banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  animation: fadeInUp 1s ease 0.6s backwards;
+}
+
+.banner-stats {
+  display: flex;
+  gap: 30px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-num {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* Hero Button Upgraded */
+.hero-btn {
+  padding: 18px 40px !important;
+  font-size: 1.1rem !important;
+  border-radius: 16px !important;
+  background: #0f172a !important;
+  border: none !important;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.hero-btn:hover {
+  transform: translateY(-5px);
+  background: #1e293b !important;
+  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.3);
+}
+
+.btn-icon {
+  font-size: 1.4rem;
+  transition: transform 0.4s ease;
+}
+
+.hero-btn:hover .btn-icon {
+  transform: translateX(5px);
+}
+
+/* Image Section */
+.data-image {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  z-index: 2;
+}
+
+.image-float-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 550px;
+  animation: heroImageFloat 6s ease-in-out infinite;
+}
+
+.image-float-wrapper img {
+  width: 100%;
+  border-radius: 40px;
+  box-shadow: 0 50px 100px rgba(0, 0, 0, 0.1);
+}
+
+.floating-card {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 16px 24px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #0f172a;
+  z-index: 3;
+}
+
+.card-1 {
+  top: 15%;
+  left: -20px;
+  animation: floatCard 4s ease-in-out infinite;
+}
+
+.card-2 {
+  bottom: 15%;
+  right: -20px;
+  animation: floatCard 4s ease-in-out infinite reverse;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background: #10b981;
+  border-radius: 50%;
+}
+
+.dot.blue { background: #1c79bf; }
+
+/* Animations */
+@keyframes blobFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes heroImageFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Modal Styling Overrides (Blended with Fresh Look) */
+.custom-modal .modal-content {
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 20px;
+}
+
+.modal-title-custom {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .banner-image { padding: 0 5%; }
+  .banner-data h1 { font-size: 50px; }
+}
+
+@media (max-width: 992px) {
+  .banner-image {
+    flex-direction: column;
+    height: auto;
+    padding: 140px 5% 80px;
+    text-align: center;
+  }
+  .banner-data { max-width: 100%; order: 1; }
+  .data-image { order: 2; margin-top: 60px; justify-content: center; }
+  .banner-actions { justify-content: center; flex-direction: column; gap: 30px; }
+  .card-1 { left: 0; }
+  .card-2 { right: 0; }
+}
+
+@media (max-width: 600px) {
+  .banner-data h1 { font-size: 34px; letter-spacing: -1px; }
+  .banner-stats { justify-content: center; flex-wrap: wrap; gap: 20px 40px; }
+  .stat-num { font-size: 1.25rem; }
+  .banner-badge { font-size: 0.75rem; letter-spacing: 1.5px; }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(-15px); }
+  to { opacity: 1; transform: translateX(0); }
+}

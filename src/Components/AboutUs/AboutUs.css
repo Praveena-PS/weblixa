@@ -1,0 +1,256 @@
+.about-container {
+  font-family: "Segoe UI", sans-serif;
+  background: #f9f9fc;
+  padding-bottom: 60px;
+}
+
+.about-hero {
+  background: linear-gradient(135deg, #8c48a2, #1c79bf);
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.about-hero h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.about-hero p {
+  font-size: 18px;  
+  opacity: 0.9; 
+}
+
+.about-content {
+  max-width: 1100px;
+  margin: auto;
+  padding: 60px 20px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+}
+
+.about-text h2 {
+  color: #8c48a2;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.about-text p {
+  line-height: 1.8;
+  color: #555;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+.about-card {
+  background: white;
+  border-radius: 14px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.about-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+}
+.about-card h3 {
+  color: #1c79bf;
+  margin-bottom: 15px;
+}
+
+.about-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.about-card li {
+  padding: 12px 0;
+  font-size: 16px;
+  color: #444;
+}
+
+.about-feature-sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-title {
+  color: #8c48a2;
+  margin-bottom: 25px;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.feature-scroll-container {
+  height: 450px;
+  overflow: hidden;
+  position: relative;
+  /* Premium fade effect on top and bottom */
+  mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+}
+
+.feature-list.marquee {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: marqueeVertical 12s linear infinite;
+}
+
+/* Pause animation on hover for better UX */
+.feature-scroll-container:hover .feature-list.marquee {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeVertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    /* Translate by height of one full set (50% of total height + half gap for seamlessness) */
+    transform: translateY(calc(-50% - 10px));
+  }
+}
+
+.about-feature-box {
+  background: linear-gradient(135deg, #8c48a2, #1c79bf);
+  color: white;
+  border-radius: 16px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+  min-height: 90px;
+  flex-shrink: 0;
+}
+
+.about-feature-box:hover {
+  transform: scale(1.02);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.feature-icon {
+  font-size: 28px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(5px);
+}
+
+.feature-text {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+/* ========================= */
+/* MOBILE RESPONSIVE DESIGN  */
+/* ========================= */
+
+@media (max-width: 992px) {
+  .about-content {
+    grid-template-columns: 1fr; /* Stack content */
+    gap: 60px;
+  }
+
+  .about-feature-sidebar {
+    margin-top: 40px;
+  }
+
+  .feature-scroll-container {
+    height: 400px;
+  }
+
+  .about-card {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-hero {
+    padding: 60px 20px;
+  }
+
+  .about-hero h1 {
+    font-size: 32px;
+    line-height: 1.3;
+  }
+
+  .about-hero p {
+    font-size: 16px;
+  }
+
+  .about-content {
+    padding: 40px 20px;
+  }
+
+  .feature-scroll-container {
+    height: 350px;
+  }
+
+  .about-feature-box {
+    padding: 20px;
+    min-height: 80px;
+  }
+
+  .feature-text {
+    font-size: 16px;
+  }
+
+  .about-text h2 {
+    font-size: 24px;
+  }
+
+  .about-text p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .about-card {
+    padding: 25px;
+  }
+
+  .about-card h3 {
+    font-size: 20px;
+  }
+
+  .about-card li {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-hero h1 {
+    font-size: 26px;
+  }
+
+  .about-hero p {
+    font-size: 14px;
+  }
+
+  .feature-scroll-container {
+    height: 300px;
+  }
+
+  .about-feature-box {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .feature-icon {
+    font-size: 22px;
+    padding: 8px;
+  }
+
+  .feature-text {
+    font-size: 14px;
+  }
+}

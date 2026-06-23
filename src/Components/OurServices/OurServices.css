@@ -1,0 +1,198 @@
+/* Purple Gradient Background */
+.services-section {
+  padding: clamp(40px, 6vw, 80px) 10%;
+  min-height: auto; /* important */
+  /* background: linear-gradient(135deg, #ede9f1, #6b1cc0); */
+  text-align: center;
+  background: linear-gradient(180deg, #f9fbff 0%, #f3ecff 100%);
+}
+
+/* Header */
+.services-header h1 {
+  margin-top: 0;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 700;
+  color: #8c48a2;
+  margin-bottom: 20px;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  font-family: "Poppins", sans-serif;
+}
+
+.services-header p {
+  font-size: 1.06rem;
+  line-height: 1.9;
+  color: #4b5563;
+  font-weight: 400;
+  max-width: 700px;
+  margin: 0 auto 60px auto;
+  line-height: 1.6;
+}
+.services-scroll-wrapper {
+  position: relative;
+  width: 100%; /* ⭐ FULL WIDTH — critical */
+  max-width: 1200px; /* optional but recommended */
+  margin: 0 auto;
+  padding: 0;
+  overflow: visible;
+}
+/* Grid Layout */
+.services-container {
+  display: grid;
+  grid-auto-flow: column; /* ← KEY */
+  grid-auto-columns: 280px; /* ← card width */
+  gap: 24px;
+  width: max-content;
+}
+.services-container::-webkit-scrollbar {
+  display: none;
+}
+/* Glass Card */
+.service-card {
+  font-family: "Poppins", sans-serif;
+  scroll-snap-align: start;
+  width: 280px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border-radius: 20px;
+  padding: 40px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 10px 30px rgba(140, 72, 162, 0.12);
+  transition: all 0.35s ease;
+  will-change: transform;
+}
+
+.service-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 45px rgba(107, 71, 142, 0.18);
+}
+.services-scroll {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  width: calc(280px * 4 + 24px * 3);
+  max-width: 100%;
+}
+.services-scroll::-webkit-scrollbar {
+  display: none;
+}
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  background: rgba(30, 30, 30, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.scroll-btn.left:hover {
+  background-color: black;
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+.scroll-btn.right:hover {
+  background-color: black;
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+.scroll-btn.left {
+  left: -60px; /* push outside */
+}
+
+.scroll-btn.right {
+  right: -60px; /* push outside */
+}
+
+.scroll-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Icons */
+.service-icon {
+  font-size: 40px;
+  margin-bottom: 20px;
+  color: #1c79bf;
+}
+
+/* Titles */
+.service-card h3 {
+  font-size: 22px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+/* Text */
+.service-card p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(12, 12, 12, 0.85);
+}
+
+/* Responsive Implementation */
+@media (max-width: 1024px) {
+  .services-section {
+    padding: 60px 5%;
+  }
+  
+  .scroll-btn.left { left: -20px; }
+  .scroll-btn.right { right: -20px; }
+}
+
+@media (max-width: 768px) {
+  .services-section {
+    padding: 50px 20px;
+  }
+
+  .services-scroll {
+    overflow-x: hidden; /* Disable horizontal scroll for vertical stack */
+    width: 100%;
+  }
+
+  .services-container {
+    grid-auto-flow: row; /* Stack vertically */
+    grid-template-columns: 1fr;
+    width: 100%;
+    gap: 20px;
+  }
+
+  .service-card {
+    width: 100%;
+    padding: 30px 20px;
+  }
+
+  .scroll-btn {
+    display: none; /* Hide buttons on mobile */
+  }
+
+  .services-header h1 {
+    font-size: 30px;
+  }
+
+  .services-header p {
+    font-size: 15px;
+    margin-bottom: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .services-header h1 {
+    font-size: 26px;
+  }
+}
